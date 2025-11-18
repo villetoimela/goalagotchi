@@ -9,16 +9,17 @@ import { logout } from "@/app/(auth)/actions";
 import type { User } from "@supabase/supabase-js";
 
 const navigation = [
-  { name: "Home", href: "/home" },
-  { name: "Growth", href: "/growth" },
-  { name: "Motivator", href: "/motivator" },
-  { name: "Marketplace", href: "/marketplace" },
+  { name: "Home", href: "/home", icon: "🏠" },
+  { name: "Growth", href: "/growth", icon: "📈" },
+  { name: "Motivator", href: "/motivator", icon: "🎯" },
+  { name: "Marketplace", href: "/marketplace", icon: "🛒" },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const supabase = createClient();
@@ -44,43 +45,48 @@ export function Header() {
   }
 
   return (
-    <header className="border-b bg-white">
+    <header className="bg-white/80 backdrop-blur-lg sticky top-0 z-50 border-b border-gray-100">
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 justify-between">
-          <div className="flex">
-            <Link href="/home" className="flex items-center">
-              <span className="text-2xl font-bold text-blue-600">
-                Goalagotchi
-              </span>
-            </Link>
-            <div className="ml-6 flex space-x-8">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={cn(
-                    "inline-flex items-center border-b-2 px-1 pt-1 text-sm font-medium",
-                    pathname === item.href
-                      ? "border-blue-500 text-gray-900"
-                      : "border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700"
-                  )}
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </div>
+        <div className="flex h-16 items-center justify-between">
+          {/* Logo */}
+          <Link href="/home" className="flex items-center gap-2">
+            <span className="text-2xl">🥚</span>
+            <span className="text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent hidden sm:block">
+              Goalagotchi
+            </span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-1">
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={cn(
+                  "flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all",
+                  pathname === item.href
+                    ? "bg-primary-100 text-primary-700"
+                    : "text-gray-600 hover:bg-gray-100"
+                )}
+              >
+                <span>{item.icon}</span>
+                <span>{item.name}</span>
+              </Link>
+            ))}
           </div>
-          <div className="flex items-center gap-4">
+
+          {/* User Menu */}
+          <div className="flex items-center gap-3">
             {loading ? (
-              <div className="h-8 w-8 animate-pulse rounded-full bg-gray-200" />
+              <div className="h-9 w-9 animate-pulse rounded-full bg-gray-200" />
             ) : user ? (
               <>
-                <span className="text-sm text-gray-700">
+                <span className="text-sm text-gray-700 hidden lg:block max-w-[150px] truncate">
                   {user.email}
                 </span>
                 <button
                   onClick={handleLogout}
-                  className="rounded-md bg-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-300"
+                  className="rounded-xl bg-gray-100 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-200 transition-colors hidden sm:block"
                 >
                   Logout
                 </button>
@@ -88,13 +94,58 @@ export function Header() {
             ) : (
               <Link
                 href="/login"
-                className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                className="rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition-opacity shadow-lg"
               >
                 Login
               </Link>
             )}
+
+            {/* Mobile menu button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 rounded-xl hover:bg-gray-100 transition-colors"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {mobileMenuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
           </div>
         </div>
+
+        {/* Mobile Navigation */}
+        {mobileMenuOpen && (
+          <div className="md:hidden py-4 space-y-2 border-t border-gray-100">
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={cn(
+                  "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all",
+                  pathname === item.href
+                    ? "bg-primary-100 text-primary-700"
+                    : "text-gray-600 hover:bg-gray-100"
+                )}
+              >
+                <span className="text-xl">{item.icon}</span>
+                <span>{item.name}</span>
+              </Link>
+            ))}
+            {user && (
+              <button
+                onClick={handleLogout}
+                className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-red-600 hover:bg-red-50 transition-colors sm:hidden"
+              >
+                <span className="text-xl">👋</span>
+                <span>Logout</span>
+              </button>
+            )}
+          </div>
+        )}
       </nav>
     </header>
   );

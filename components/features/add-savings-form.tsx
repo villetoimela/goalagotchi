@@ -52,41 +52,47 @@ export function AddSavingsForm() {
 
   if (!isOpen) {
     return (
-      <Button onClick={() => setIsOpen(true)} size="lg" className="w-full md:w-auto">
-        + Add Savings
+      <Button
+        onClick={() => setIsOpen(true)}
+        className="w-full sm:w-auto h-11 px-6 rounded-xl bg-orange-500 hover:bg-orange-600 transition-colors shadow-soft font-semibold text-white"
+      >
+        <span className="text-lg mr-2">+</span> Add Savings
       </Button>
     );
   }
 
   return (
-    <Card className="border-2 border-blue-200">
-      <CardHeader>
-        <div className="flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-elevated overflow-hidden">
+        <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
           <div>
-            <CardTitle>Add Savings Entry</CardTitle>
-            <CardDescription>Record your savings and earn XP!</CardDescription>
+            <h2 className="text-lg font-bold text-gray-900">Add Savings</h2>
+            <p className="text-sm text-gray-600">Record and earn XP!</p>
           </div>
-          <Button variant="ghost" onClick={() => setIsOpen(false)}>
+          <button
+            onClick={() => setIsOpen(false)}
+            className="w-8 h-8 rounded-lg hover:bg-gray-100 transition-colors flex items-center justify-center text-gray-500 font-bold"
+          >
             ✕
-          </Button>
+          </button>
         </div>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="p-6">
+        <form onSubmit={handleSubmit} className="space-y-5">
           {error && (
-            <div className="rounded-md bg-red-50 p-3 text-sm text-red-800">
+            <div className="rounded-2xl bg-red-50 border border-red-100 p-4 text-sm text-red-700">
               {error}
             </div>
           )}
 
           {success && (
-            <div className="rounded-md bg-green-50 p-3 text-sm text-green-800">
-              {success}
+            <div className="rounded-2xl bg-green-50 border border-green-100 p-4 text-sm text-green-700 flex items-center gap-2">
+              <span className="text-lg">✓</span>
+              <span>{success}</span>
             </div>
           )}
 
           <div>
-            <label htmlFor="amount" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="amount" className="block text-sm font-semibold text-gray-700 mb-2">
               Amount (€) *
             </label>
             <input
@@ -94,7 +100,7 @@ export function AddSavingsForm() {
               id="amount"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="block w-full rounded-xl border-2 border-gray-200 px-4 py-3 text-lg text-gray-900 placeholder-gray-400 transition focus:border-primary-500 focus:outline-none focus:ring-4 focus:ring-primary-100"
               placeholder="e.g., 50.00"
               min="0.01"
               step="0.01"
@@ -103,7 +109,7 @@ export function AddSavingsForm() {
           </div>
 
           <div>
-            <label htmlFor="date" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="date" className="block text-sm font-semibold text-gray-700 mb-2">
               Date *
             </label>
             <input
@@ -111,13 +117,13 @@ export function AddSavingsForm() {
               id="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="block w-full rounded-xl border-2 border-gray-200 px-4 py-3 text-gray-900 transition focus:border-primary-500 focus:outline-none focus:ring-4 focus:ring-primary-100"
               required
             />
           </div>
 
           <div>
-            <label htmlFor="note" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="note" className="block text-sm font-semibold text-gray-700 mb-2">
               Note (optional)
             </label>
             <input
@@ -125,27 +131,32 @@ export function AddSavingsForm() {
               id="note"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="block w-full rounded-xl border-2 border-gray-200 px-4 py-3 text-gray-900 placeholder-gray-400 transition focus:border-primary-500 focus:outline-none focus:ring-4 focus:ring-primary-100"
               placeholder="e.g., Weekly grocery savings"
               maxLength={200}
             />
           </div>
 
-          <div className="flex gap-3">
+          <div className="flex gap-3 pt-2">
             <Button
               type="button"
               variant="outline"
               onClick={() => setIsOpen(false)}
-              className="flex-1"
+              className="flex-1 h-12 rounded-xl font-semibold border-gray-200 hover:bg-gray-50"
             >
               Cancel
             </Button>
-            <Button type="submit" className="flex-1" disabled={loading}>
+            <Button
+              type="submit"
+              className="flex-1 h-12 rounded-xl font-semibold bg-orange-500 hover:bg-orange-600 transition-colors shadow-soft text-white"
+              disabled={loading}
+            >
               {loading ? "Adding..." : "Add Savings"}
             </Button>
           </div>
         </form>
-      </CardContent>
-    </Card>
+        </div>
+      </div>
+    </div>
   );
 }
