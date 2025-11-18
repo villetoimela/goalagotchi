@@ -19,6 +19,25 @@ export async function login(formData: FormData) {
     return { error: error.message };
   }
 
+  // Check if user has completed onboarding
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (user) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("id")
+      .eq("user_id", user.id)
+      .single();
+
+    // If no profile exists, redirect to onboarding
+    if (!profile) {
+      revalidatePath("/", "layout");
+      redirect("/onboarding");
+    }
+  }
+
   revalidatePath("/", "layout");
   redirect("/home");
 }
@@ -39,9 +58,8 @@ export async function signup(formData: FormData) {
   }
 
   // If signup successful, redirect to onboarding
-  // We'll create onboarding later, for now redirect to home
   revalidatePath("/", "layout");
-  redirect("/home");
+  redirect("/onboarding");
 }
 
 export async function logout() {
