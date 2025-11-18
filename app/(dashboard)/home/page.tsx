@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+import { AddSavingsForm } from "@/components/features/add-savings-form";
 
 export default async function HomePage() {
   const supabase = await createClient();
@@ -62,11 +63,14 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p className="mt-2 text-gray-600">
-          Welcome back! Here's your savings progress.
-        </p>
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+          <p className="mt-2 text-gray-600">
+            Welcome back! Here's your savings progress.
+          </p>
+        </div>
+        <AddSavingsForm />
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
